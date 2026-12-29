@@ -14,6 +14,14 @@ In my later voting paper, I asked how many voters would need to switch to fixed 
 
 Those projects help explain what I want students to do here. Choose something to measure, question a result and leave an experiment another person can check. My work with AI on tensor problems added a further question about the limits of a proof.
 
+## My combinatorial work
+
+Before sharing my notes with AI, I counted the 511 nonempty boards and the six permutation boards. I defined a collision as a pair of marks sharing a row or column. I proved that on an n × n board with exactly n marks, zero collisions characterize permutation matrices.
+
+I then counted the 18 ways to place two marks in different rows and columns on a 3 × 3 board. I noticed that the two occupied rows and columns form a rectangle. Does it include the top-left corner, even when that square is empty? I counted eight cases where it does and ten where it doesn’t.
+
+AI wrote the search code, found the counterexample on boards 10 and 20, checked the scores and helped draft the matrix-rank arguments. I have not independently proved the rank step. See the [contribution record](CONTRIBUTIONS.md#pattern-investigation) and [updated journal](docs/journal.md) for the division of work. Earlier PDF and app editions predate this correction.
+
 ## Two open invitations
 
 [Read the exact rules and data](docs/invitations.md) · [Open a public observation](https://github.com/limingze091-hash/MathForge/issues/new?template=observation.yml)

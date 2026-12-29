@@ -39,13 +39,13 @@ The revised rule applies to two marks in different rows and different columns. T
 
 The rule fits all 18 boards. A count explains the sizes of the groups. A separate argument explains their scores.
 
-## What help did I get from AI?
-
-AI suggested counting collisions, wrote the search code and identified the counterexample. It then found the corner condition, checked the 18 boards and drafted the arguments below. I asked for an explanation a student could check using school algebra.
-
 ## Which step did I prove myself?
 
-My contribution here was choosing the question, shaping the experiment around a failed guess and asking for a proof that a student could follow. I have not recorded an independent proof of the rank step. The worked proof is included so anyone can check it, question it or offer a different one.
+I derived the collision formula and proved the zero-collision characterization with the number of marks fixed. I also counted the 18 two-mark boards and split them into groups of eight and ten using the corner condition.
+
+## What help did I get from AI?
+
+AI wrote the search code, found the counterexample on boards 10 and 20, checked the scores and helped draft the matrix-rank arguments. I have not independently proved the rank step.
 
 ## What can I still not explain?
 

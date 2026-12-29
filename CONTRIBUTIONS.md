@@ -38,8 +38,10 @@ I conceived MathForge, designed the learning sequence and directed each round of
 
 ## Pattern investigation
 
-I chose to start the project with combinatorics and to separate proof exercises from computational evidence. AI suggested the row and column collision counts, identified the permutation pattern in the enumeration, flagged the missing score of 7 and wrote the comparison code and notebook prompts. AI also helped prepare these documents.
+Before sharing my notes with AI, I counted the 511 nonempty boards and the six permutation boards. I defined a collision as a pair of marks sharing a row or column. I proved that on an n × n board with exactly n marks, zero collisions characterize permutation matrices.
 
-I asked for an elementary proof and for a journal that records how a guess fails. AI identified the corner condition, checked all 18 cases, drafted the counting and elimination arguments and wrote the implementation. [My Research Journal](docs/journal.md) is an AI-assisted retrospective. The worked proof explains the two-mark cases and the scores of the six permutations. I have not recorded an independent proof of the rank step. The remaining lower bound for the other boards rests on enumeration in this project.
+I then counted the 18 ways to place two marks in different rows and columns on a 3 × 3 board. I noticed that the two occupied rows and columns form a rectangle. Does it include the top-left corner, even when that square is empty? I counted eight cases where it does and ten where it doesn’t.
+
+AI wrote the search code, found the counterexample on boards 10 and 20, checked the scores and helped draft the matrix-rank arguments. I have not independently proved the rank step. AI also highlighted the missing score of 7, identified the minimum-score boards as permutations in the enumeration and prepared the interactive notebook. The general lower bound for the other boards still rests on enumeration here.
 
 For future entries, distinguish the original prediction, the calculation, any hints or code supplied by others, and the argument the author can justify. Record failed attempts with the first step that remains uncertain.
