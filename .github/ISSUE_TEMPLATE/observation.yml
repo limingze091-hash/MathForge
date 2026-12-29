@@ -1,0 +1,41 @@
+name: Mathematical observation
+description: Share a pattern, counterexample or proof step.
+title: "[Observation] "
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Welcome to MathForge!
+        You do not need a complete proof to contribute.
+        Please leave out personal information.
+
+  - type: textarea
+    id: claim
+    attributes:
+      label: What did you predict or try?
+      description: State your observation or conjecture.
+    validations:
+      required: true
+
+  - type: textarea
+    id: experiment
+    attributes:
+      label: How can someone reproduce your experiment?
+      description: Include the board settings, reasoning and results.
+    validations:
+      required: true
+
+  - type: textarea
+    id: gap
+    attributes:
+      label: What remains uncertain?
+      description: Identify a missing step or a new question.
+
+  - type: textarea
+    id: contribution
+    attributes:
+      label: What did you contribute?
+      description: Credit collaborators, sources and AI assistance.
+    validations:
+      required: true
