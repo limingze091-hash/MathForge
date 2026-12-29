@@ -20,7 +20,7 @@ I set the educational goals and directed each iteration. AI designed the user in
 - **Show where an argument stops.** I expanded the lab from guided problems to four levels, from foundations through Olympiad and undergraduate mathematics to open research. I asked for partial results, assumptions and remaining gaps to appear together.
 - **Let contributors bring their own questions.** The first editor tied authors to a few examples. I asked for a blank starting point, configurable objects and a way to branch from an unfinished idea. [Build a lesson](https://mathforge-proof-lab.vercel.app/#contribute) or [watch the guide](https://mathforge-proof-lab.vercel.app/guide.mp4).
 
-I proposed the direct approach to CircleCore and most of the later revisions to our arguments. AI developed the more advanced derivations and wrote the Lean formalizations. [Our contribution record](CONTRIBUTIONS.md) describes the two investigations separately. Both leave open questions.
+I proposed the direct approach to CircleCore and most of the later revisions to our arguments. AI developed the more advanced derivations and wrote the Lean formalizations. [Our contribution record](../CONTRIBUTIONS.md) describes the two investigations separately. Both leave open questions.
 
 ## Try the lab
 
@@ -51,7 +51,7 @@ The directory uses the `projects` list in `site/atlas.js`. Add a project entry w
 
 ## Open invitation
 
-[Why exactly six?](https://mathforge-proof-lab.vercel.app/#research/challenge) starts with a 3 × 3 grid. Use [the one-page invitation](MathForge-Invitation.pdf) to open the collaborative edition, or print it and draw on the blank grids.
+[Why exactly six?](https://mathforge-proof-lab.vercel.app/#research/challenge) starts with a 3 × 3 grid. Use the one-page invitation in the extracted source archive to open the collaborative edition, or print it and draw on the blank grids.
 
 We fixed the second grid at the top-left square and set its weight to 2²². An AI-assisted search during development checked all 511 nonempty first grids. Six attained the minimum score of 6. The page shows three. Find the other three, explain why your rule works, or identify the first step you cannot justify. A proof for this small family would leave the general HighOverlapCore problem unresolved in this project.
 
@@ -83,7 +83,7 @@ Open `site/index.html` directly, or run `python3 -m http.server 8000 --directory
 
 ## Research scope
 
-The Lean development proves partial results and reduces the remaining case to HighOverlapCore. The full direct proof and the separate three-cut question are not solved here. The one-vertex compression method follows Zhu, Ren and Liu, [Sharp Two-Cut Trade-offs and Three-Cut Separations for Restricted Partition Rank](https://arxiv.org/pdf/2612.31998v1), Lemma 6.3. Corollary 7.2 and Section 8.4 concern distinct questions. See [the founder’s account of the collaboration](CONTRIBUTIONS.md). No research priority is claimed.
+The Lean development proves partial results and reduces the remaining case to HighOverlapCore. The full direct proof and the separate three-cut question are not solved here. The one-vertex compression method follows Zhu, Ren and Liu, [Sharp Two-Cut Trade-offs and Three-Cut Separations for Restricted Partition Rank](https://arxiv.org/pdf/2612.31998v1), Lemma 6.3. Corollary 7.2 and Section 8.4 concern distinct questions. See [the founder’s account of the collaboration](../CONTRIBUTIONS.md). No research priority is claimed.
 
 ## Build an investigation
 

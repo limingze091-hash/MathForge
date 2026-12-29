@@ -1,64 +1,73 @@
 # MathForge
 
-**An interactive mathematics lab — from exploration to conjecture to proof.**
+A personal mathematics lab for testing conjectures and finding the step a proof still needs.
 
-[Launch MathForge](https://mathforge-proof-lab.vercel.app/) · [Watch the 77-second guide](https://mathforge-proof-lab.vercel.app/guide.mp4) · [Download source](MathForge-GitHub-Ready.zip)
+[Open the lab](https://mathforge-proof-lab.vercel.app/#home) · [Try the first challenge](https://mathforge-proof-lab.vercel.app/#research/challenge) · [How to contribute](CONTRIBUTING.md) · [Watch the 77-second guide](https://mathforge-proof-lab.vercel.app/guide.mp4)
 
-[![MathForge contribution workspace](docs/images/guide-2.jpg)](https://mathforge-proof-lab.vercel.app/)
+## Can moving one square change the score?
 
-## See it in action
+These boards each have three filled squares. Move the upper-right square to the upper left. Before opening the second board, predict what will happen to the score, the sum of two matrix ranks.
 
-[![Watch the narrated lesson-building demonstration](docs/images/demo.jpg)](https://mathforge-proof-lab.vercel.app/guide.mp4)
+[![Two grids with the top square moved from right to left. The other two squares stay fixed.](docs/images/one-move.svg)](https://mathforge-proof-lab.vercel.app/#research/lab/2.3.84.1.4194304)
 
-[Watch the tree lesson (1:17)](https://mathforge-proof-lab.vercel.app/guide.mp4) · [Watch the square example (0:50)](https://mathforge-proof-lab.vercel.app/contribute.mp4)
+[Inspect board A](https://mathforge-proof-lab.vercel.app/#research/lab/2.3.84.1.4194304) · [Inspect board B](https://mathforge-proof-lab.vercel.app/#research/lab/2.3.81.1.4194304)
 
-The images are frames from the recorded MathForge walkthrough.
+<details>
+<summary>See the result and the next question</summary>
 
-## Why I started MathForge
+Board A scores 2 + 4 = 6. Board B scores 2 + 8 = 10. The number of selected squares alone cannot determine the score. Which feature of their arrangement matters?
 
-I wanted to see how far I could get with open mathematical problems well beyond my current knowledge. With AI assistance, I explored tensor problems and ideas from arithmetic tensor geometry. I repeatedly asked whether the Lean statements matched the original questions and where additional assumptions entered an argument.
+In both trials the second mask selects only the upper-left corner and has weight 2²². An AI-assisted search checked all 511 nonempty first masks under those conditions. Exactly six attained the minimum of 6. The search identifies the winners. Why do they win?
 
-That experience inspired MathForge: a place where learners can experiment, develop conjectures, identify gaps and leave a precise question for someone else. The original research attempts took place outside the platform.
+[Reproduce the enumeration](docs/six.md)
 
-## Development timeline
+</details>
 
-The dates below distinguish the initial concept, documented research milestones, platform development and public release. The September entry is my retrospective account, not a GitHub commit record.
+## Your first contribution
 
-| Period | Milestone |
-| --- | --- |
-| September 2026 | **Initial concept.** My idea for MathForge began when I encountered OpenAI's collection of more than 700 documents. I started thinking about how AI could help me explore mathematics beyond my current level. |
-| By December 27, 2026 | **Three-Cut research.** I directed an AI-assisted investigation of the equal four-cycle tensor problem, developing partial results in a restricted model while leaving the general conjecture open. |
-| By December 28, 2026 | **CircleCore research.** I pursued a direct approach and directed revisions to the argument. AI developed advanced derivations and Lean formalizations, including a reduction to the unresolved HighOverlapCore case. |
-| By December 28, 2026 | **First platform and successive iterations.** I turned the research experience into an interactive proof lab, directing its evolution from individual experiments to four learning levels, research workspaces, configurable experiments, notebooks, proof trees and contribution workflows. AI designed the interface and implemented the code. The exact date of the first working version is not established here. |
-| December 28, 2026 (Pacific time; December 29 UTC) | **Public GitHub release.** The repository was created and the project documentation and source archive were published. This marks public release on GitHub, not the beginning of the project. |
+**I welcome observations, counterexamples, unfinished proofs and failed approaches.** A useful note gives the next person something precise to check. No coding experience is needed.
+
+1. Open [Why exactly six?](https://mathforge-proof-lab.vercel.app/#research/challenge). Three of the six patterns are shown. Try to find another, or test a rule that you think they share.
+2. Select **Write an explanation**. Describe your prediction, the board you tested, what happened and one remaining question. Credit any help you used.
+3. Choose **Preview note → Export JSON**. To submit, [open the workshop](https://mathforge-proof-studio.halvedbramble512.chatgpt.site/#research/write), choose **Draft options → Import JSON**, sign in, preview the note and select **Send for review** after confirming permission.
+
+The public lab saves work in your browser. Exporting a file leaves it on your device. Only the workshop sends notes to the editorial queue.
+
+Prefer an open discussion? [Post a public mathematical observation on GitHub](https://github.com/limingze091-hash/MathForge/issues/new?template=observation.yml). For lesson ideas, corrections and a worked example, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Why I built it
+
+I started by asking AI to help me work through tensor problems beyond my coursework. I kept coming back to one question. If Lean checked an argument, had we actually proved the statement we started with?
+
+In the Three-Cut investigation, the distinction mattered. A reduction stood on its own, but a cancellation bound still depended on an assumption called `Directional72`. I wanted a place where someone else could see exactly where the argument stopped and try a smaller question.
+
+Both investigations began outside MathForge. I chose the problems, designed the learning sequence and directed revisions. AI designed the interface, implemented the website, developed the advanced derivations and wrote the Lean formalizations. [Read the division of work](CONTRIBUTIONS.md).
 
 ## Explore the lab
 
-| Level | Interactive experience |
+| Starting point | Try this |
 | --- | --- |
-| Foundations | [Explore shared edges and counting](https://mathforge-proof-lab.vercel.app/#start) |
-| Olympiad | [Explore optimization and proof](https://mathforge-proof-lab.vercel.app/#balance) |
-| Undergraduate | [Explore rank and compression](https://mathforge-proof-lab.vercel.app/#compression) |
-| Research | [Investigate CircleCore](https://mathforge-proof-lab.vercel.app/#research/circlecore) and [Three-Cut](https://mathforge-proof-lab.vercel.app/#frontier) |
+| [Foundations](https://mathforge-proof-lab.vercel.app/#start) | Change an edge and count what survives. |
+| [Olympiad](https://mathforge-proof-lab.vercel.app/#balance) | Find a minimum, then explain why no smaller value works. |
+| [Undergraduate](https://mathforge-proof-lab.vercel.app/#compression) | Change a dimension and compare rank bounds. |
+| [CircleCore](https://mathforge-proof-lab.vercel.app/#research/background) | Inspect the reduction to the unresolved `HighOverlapCore` case. |
+| [Three-Cut](https://mathforge-proof-lab.vercel.app/#frontier) | Separate the proved reduction from the conditional estimate. |
 
-## Create and contribute
+Neither general problem is solved here. The six-pattern experiment concerns a finite family.
 
-![Lesson-building walkthrough](docs/images/guide-25.jpg)
+[Build your own lesson](https://mathforge-proof-lab.vercel.app/#contribute) · [Watch the square example (50 seconds)](https://mathforge-proof-lab.vercel.app/contribute.mp4)
 
-Bring your own question. Configure mathematical objects, measurements, constraints and hints; preview an experiment and record evidence. The collaborative edition accepts submissions for review. The static edition supports local drafts and export.
+[![Lesson editor walkthrough](docs/images/guide-25.jpg)](https://mathforge-proof-lab.vercel.app/guide.mp4)
 
-![Experiment walkthrough](docs/images/guide-45.jpg)
+## Development timeline
 
-[Build an investigation](https://mathforge-proof-lab.vercel.app/#contribute) · [Collaborative edition](https://mathforge-proof-studio.halvedbramble512.chatgpt.site/)
+| Date | Milestone |
+| --- | --- |
+| September 2026 | I began thinking about AI-assisted mathematical exploration. This date is from memory. |
+| By December 27, 2026 | The Three-Cut investigation had produced partial results in a restricted model. |
+| By December 28, 2026 | The CircleCore investigation had isolated a remaining case. The lab had grown from individual experiments into four learning levels, notebooks and lesson authoring. The first working version is undated. |
+| December 28, 2026 (Pacific time, December 29 UTC) | I published the documentation and source archive on GitHub. |
 
-## Research: progress, not a claim of completion
+## Run locally
 
-CircleCore and Three-Cut are two research investigations. The Lean development establishes partial results and reduces a remaining case to HighOverlapCore. Neither the full direct proof nor the separate three-cut question is claimed solved. [Explore the remaining gap](https://mathforge-proof-lab.vercel.app/#research/background) or [try the challenge](https://mathforge-proof-lab.vercel.app/#research/challenge).
-
-## How I directed the project
-
-I conceived the platform, set its educational goals and directed successive iterations: from individual experiments to four learning levels, then research workspaces, open-ended lesson authoring and contribution tools. AI designed the UI and implemented the website code under my direction. In the mathematical work, I proposed research directions and most later revisions; AI developed advanced derivations and Lean formalizations. See [CONTRIBUTIONS.md](CONTRIBUTIONS.md) for the detailed division of work.
-
-## Source and documentation
-
-Download and extract [the complete project](MathForge-GitHub-Ready.zip). Open `site/index.html` or run `python3 -m http.server 8000 --directory site` from the extracted MathForge directory. The archive includes source, Lean files, videos, historical experiments and the collaborative edition. See [technical documentation](docs/TECHNICAL.md) for details.
+[Download the source archive](MathForge-GitHub-Ready.zip), extract it and run `python3 -m http.server 8000 --directory site` inside the MathForge directory. Visit http://localhost:8000. The static edition supports local experiments and exports. [Technical documentation](docs/TECHNICAL.md)
