@@ -23,7 +23,13 @@ In both trials the second mask selects only the upper-left corner and has weight
 
 </details>
 
-## Your first contribution
+## Research notebook
+
+[**Rank Minimization and Permutation Structures in Binary Tensor Models**](docs/six.md) is a working investigation for readers familiar with matrix rank and null spaces. Start with a puzzle from the enumeration. Six boards score 6, ten score 8, and **none scores 7**. What rules out the missing value?
+
+The notebook defines the two matrices, gives a hand calculation to try and separates the finite search from questions about larger boards. New arguments belong in the notebook with their assumptions and credits.
+
+## How to Contribute
 
 **I welcome observations, counterexamples, unfinished proofs and failed approaches.** A useful note gives the next person something precise to check. No coding experience is needed.
 

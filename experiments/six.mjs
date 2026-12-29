@@ -59,9 +59,13 @@ const trials=Array.from({length:511},(_,i)=>{
  const {r,b,W}=compute({step:2,d:3,w,z:1,c:4194304})
  return {w,r,b,W}
 })
+const counts = new Map()
+for (const {W} of trials) counts.set(W, (counts.get(W) ?? 0) + 1)
 const min=Math.min(...trials.map(t=>t.W))
 const best=trials.filter(t=>t.W===min).map(t=>t.w)
 console.log('Boards tested',trials.length,'Minimum',min,'Masks',best)
+const max = Math.max(...counts.keys())
+console.table(Array.from({length:max-min+1},(_,i)=>({W:min+i,boards:counts.get(min+i)??0})))
 console.table([trials[83],trials[80]])
 if(min!==6||best.join(',')!=='84,98,140,161,266,273'||trials[80].W!==10)throw Error('Unexpected result')
 })()

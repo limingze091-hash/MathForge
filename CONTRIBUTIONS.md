@@ -2,7 +2,7 @@
 
 For instructions on sharing your own work, see [How to contribute](CONTRIBUTING.md).
 
-In both projects, I worked through the mathematics up to and including what I consider second-year undergraduate level. AI developed the more advanced arguments and wrote the Lean formalizations.
+I approached both projects using the linear algebra and proof techniques I knew. My role included checking what the stated assumptions allowed us to conclude. AI developed the more advanced arguments and wrote the Lean formalizations.
 
 I also proposed most of the later revisions. I asked AI to compare the Lean statements with the original definitions and to identify exactly where each proof still relied on an assumption.
 
@@ -27,3 +27,9 @@ I conceived MathForge, designed the learning sequence and directed each round of
 ## Documentation and reproduction
 
 AI helped revise this documentation and produced the one-move example and verification script. The script reuses the lab's rank calculation and checks the finite experiment. It is separate from the Lean development.
+
+## Current investigation
+
+The [rank notebook](docs/six.md) assumes a second course in linear algebra. This describes its intended audience. AI identified the permutation pattern in the search output, highlighted the missing score of 7, checked the distribution using SymPy and drafted the exercises. The notebook leaves the structural proofs to the reader.
+
+For future entries, distinguish the original prediction, the calculation, any hints or code supplied by others, and the argument the author can justify. Record failed attempts with the first step that remains uncertain.
