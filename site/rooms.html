@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research Rooms · MathForge</title><link rel="stylesheet" href="rooms.css">
+<header><a href="/">∴ MathForge</a><span>RESEARCH ROOMS</span><button id="leave" hidden>Back to lobby</button></header>
+<main><div id="message" role="status"></div>
+<section id="lobby"><small>COLLABORATIVE MATHEMATICS &nbsp; / &nbsp; 01–03</small>
+<h1>What can we prove together?</h1>
+<p>Bring an example, challenge a claim or fill a gap. Work in teams of three to six, without scores or rankings. A mentor admits each student. Use your assigned alias and leave out personal details.</p>
+<div id="choices"></div>
+<div class="cols"><article><small>STUDENT ENTRY</small><h2>Join an investigation</h2>
+<label>Private invitation code<input id="invite" maxlength="10"></label>
+<button class="primary" id="join">Request access</button><button id="match">Match by topic</button>
+<p>Matching uses the selected topic above and requires a mentor online. Private rooms stay off the matching list.</p>
+</article><article><small>FACULTY</small><h2>Mentor workspace</h2>
+<label>Staff key<input id="staff" type="password"></label><button id="desk">Open workspace</button>
+<div id="faculty" hidden><button id="create" class="primary">Create selected room</button>
+<label>Fork a room archive<input type="file" accept=".json" id="file"></label>
+<div id="manage"></div><output id="secret"></output></div></article></div>
+<details><summary>Hosting this edition</summary>Run Node 24 with <code>node rooms/server.mjs</code> from the repository root. A static copy needs the Rooms API and persistent storage for collaboration. Read ROOMS.md before inviting students.</details></section>
+<section id="work" hidden><div id="team"></div>
+<div id="panels" class="cols">
+<div><article><small>01 / SHARED EXPERIMENT</small><div id="board"></div><output id="score"></output>
+<button class="primary" id="commit">Share this board</button><button id="reset">Reset to shared</button><div id="state"></div></article>
+<article><small>02 / RESEARCH PARTNER</small><p>Ask for a question about the shared board. Local prompts work without AI. When enabled, AI receives only the topic, numbers, computed result and prompt mode.</p>
+<div id="modes"></div><p id="hint"></p></article>
+<article><small>03 / RECORD</small><p>Export a snapshot to reproduce the experiment or start an independent room. Review notes for privacy before sharing.</p>
+<button id="download">Export JSON</button><button id="report">Group report</button><div id="fork"></div><details><summary>Contribution history</summary><div id="history"></div></details></article></div>
+<article><small>04 / SHARED NOTEBOOK</small><h2>What did you notice?</h2>
+<p>Every entry saves the shared board. Reply to build a proof branch. Label unverified arguments carefully.</p>
+<div id="parent"></div><select id="kind"><option>Observation</option><option>Conjecture</option><option>Counterexample</option><option>Proof step</option><option>Gap</option><option>Peer review</option><option>Question</option></select>
+<textarea id="note" maxlength="700" rows="4" placeholder="State a claim, your reasoning and what remains unclear."></textarea>
+<div id="symbols"></div><button class="primary" id="post">Add entry</button><div id="tree"></div></article>
+</div></section></main><script type="module" src="rooms.mjs"></script></html>

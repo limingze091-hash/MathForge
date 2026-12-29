@@ -22,6 +22,22 @@ I set the educational goals and directed each iteration. AI designed the user in
 
 I proposed the direct approach to CircleCore and most of the later revisions to our arguments. AI developed the more advanced derivations and wrote the Lean formalizations. [Our contribution record](../CONTRIBUTIONS.md) describes the two investigations separately. Both leave open questions.
 
+## Pattern lab
+
+The home grid and #patterns work offline. The 2–5 grids calculate row and column pairs directly. For 3 × 3, the UI reads a 511-entry table generated from the exact matrix model in site/math.mjs. Run node experiments/check-patterns.mjs to compare every entry with the model and verify collision counts. The experiment uses fixed parameters. The original research lab still supports changing them.
+
+My Notebook links to local pattern notes. A search attaches the claim, parameters and both boards or the number of successful checks to the observation. Inspecting either result preserves the pair. Editing a cell or changing the claim starts a fresh trial. Earlier single-board observations remain readable. Use **Use in research note** on a saved nonempty 3 × 3 observation to create a workshop draft. Its first board is attached, and both boards are described in the reasoning field. A personal archive is separate from workshop JSON.
+
+The home grid and challenge merge previous discoveries from both local progress keys. Only a manual solution or an already recorded discovery advances the collection. Completing all three missing boards also makes the three examples available. A completed challenge leads to an explanation prompt.
+
+## My Research Journal
+
+- `#journal` opens the public retrospective. `#journal/proof` opens the worked proof and all 18 rectangles.
+- `#journal/write` is the private seven-question editor. Drafts and saved entries use `mathforge:reflection:1` in browser storage. Download Markdown before changing devices or clearing storage. Nothing is posted. Browser storage can differ across file paths and origins.
+- `#research/journal` keeps existing matrix trials under the name **Rank trials**. It uses the original storage key.
+- `node experiments/check-journal.mjs` tests the page logic with isolated event targets, storage, evidence transfer and exact rank computations. It does not test browser layout or verify a Lean proof.
+- Include `journal.js` and `My-Research-Journal.pdf` in both site and workshop assets. The offline build embeds it, the rank model and the experiment pages. Rebuild the release with `python3 -B offline.py MathForge.html`.
+
 ## Try the lab
 
 1. On **Explore**, change the figure in the corner of any of the four illustrations. Open that level to try your example. Choose **All investigations** to filter the full directory by level.
@@ -53,7 +69,7 @@ The directory uses the `projects` list in `site/atlas.js`. Add a project entry w
 
 [Why exactly six?](https://mathforge-proof-lab.vercel.app/#research/challenge) starts with a 3 × 3 grid. Use the one-page invitation in the extracted source archive to open the collaborative edition, or print it and draw on the blank grids.
 
-We fixed the second grid at the top-left square and set its weight to 2²². An AI-assisted search during development checked all 511 nonempty first grids. Six attained the minimum score of 6. The page shows three. Find the other three, explain why your rule works, or identify the first step you cannot justify. A proof for this small family would leave the general HighOverlapCore problem unresolved in this project.
+We fixed the second grid at the top-left square and set its weight to 2²². An AI-assisted search during development checked all 511 nonempty first grids. Six attained the minimum score of 6. The page shows three and carries over your collected boards. Find any remaining ones, explain why your rule works, or identify the first step you cannot justify. A proof for this small family would leave the general HighOverlapCore problem unresolved in this project.
 
 The lab lets you replay a board, inspect both matrices, compare ranks, record a trial and export a note. The distribution and its code are reproducible. The journal stays in the browser. Only the hosted workshop accepts submissions. Use the invitation to reach it, then import a JSON note if you started in the static edition.
 

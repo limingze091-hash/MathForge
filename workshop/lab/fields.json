@@ -1,0 +1,60 @@
+{
+  "limits": {
+    "title": 95,
+    "question": 550,
+    "credit": 65,
+    "needs": 240,
+    "move": 850,
+    "notice": 540,
+    "stress": 540,
+    "bridge": 540,
+    "h1": 450,
+    "h2": 450,
+    "h3": 450,
+    "proof": 6000,
+    "gap": 1200,
+    "extension": 580,
+    "source": 650,
+    "builder": 16,
+    "setup": 500,
+    "measures": 1200,
+    "actions": 900,
+    "rule": 220,
+    "lean": 12000
+  },
+  "objects": {
+    "paper": "Open notebook · your own materials",
+    "graph": "Graph · vertices and edges",
+    "plane": "Geometry · draggable points",
+    "seq": "Sequence · editable terms",
+    "matrix": "Matrix · two by two",
+    "function": "Function · curve and sliders",
+    "model": "Custom variables and formulas",
+    "square": "Growing square",
+    "board": "Domino board",
+    "dots": "Triangular dots",
+    "cards": "The Matching Square",
+    "arrows": "Four Arrows",
+    "triangle": "The Japanese Triangle",
+    "windmill": "The Windmill",
+    "quotient": "The Square Quotient",
+    "bracelets": "Counting Bracelets",
+    "spikes": "The Moving Spike",
+    "prices": "The Price of a Cut",
+    "frontier": "The Three-Cut Problem"
+  },
+  "levels": {
+    "start": "General students",
+    "oly": "Olympiad training",
+    "uni": "Undergraduate",
+    "research": "Open research"
+  },
+  "kinds": {
+    "known": "Rediscover a proof",
+    "new": "Explore another proof"
+  },
+  "statuses": {
+    "complete": "Complete argument",
+    "partial": "Unfinished route"
+  }
+}

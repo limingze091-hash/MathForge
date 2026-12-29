@@ -2,9 +2,15 @@
 
 For instructions on sharing your own work, see [How to contribute](CONTRIBUTING.md).
 
-I approached both projects using the linear algebra and proof techniques I knew. My role included checking what the stated assumptions allowed us to conclude. AI developed the more advanced arguments and wrote the Lean formalizations.
+My background is in Olympiad mathematics. I use examples, counting arguments and counterexamples to explore a problem. I am learning how matrix rank, outer products and tensor representations connect to those questions.
 
-I also proposed most of the later revisions. I asked AI to compare the Lean statements with the original definitions and to identify exactly where each proof still relied on an assumption.
+For CircleCore and Three-Cut, I proposed the approaches and discussed them with an OpenAI model. I asked whether the Lean statements matched the original questions and which steps needed extra assumptions. The AI developed the advanced derivations and wrote the formalizations. I have not independently verified all of that mathematics.
+
+## Two earlier research projects
+
+I am one of five authors of the chalk study with Maximilian Ng, Joshua Cheung, Haoyang Dong and Jizheng Li. The model and data are credited to the team. I am the sole listed author of the voting manuscript.
+
+I chose to turn these projects into public invitations. AI proposed the six-order extension and the leave-one-group-out challenge, implemented both simulators, and helped write this account. AI adapted the argument in Proposition 2 of the voting manuscript into an interactive proof and drafted the exercise on averaging repeated measurements. The new fit and comparison are follow-up calculations. See [the original attributions and experimental conditions](docs/invitations.md).
 
 ## CircleCore
 
@@ -20,16 +26,20 @@ AI developed the advanced averaging and rank estimates and wrote the Lean formal
 
 The classroom derivation and the formalized reduction use different averaging arguments.
 
+## Where I paused
+
+I’m still learning the mathematics behind tensor ranks and the estimates used here. I’ll return to these proofs when I can work through the arguments on my own. I think both ideas are worth pursuing, and I’d love to see where others can take them.
+
+[Share a step others can check](https://github.com/limingze091-hash/MathForge/issues/new?template=observation.yml).
+
 ## Platform design
 
 I conceived MathForge, designed the learning sequence and directed each round of revisions. AI designed the user interface and wrote the website code. We developed the two arguments outside MathForge. I then chose to bring the unfinished steps into the lab so students could test ideas and contribute.
 
-## Documentation and reproduction
+## Pattern investigation
 
-AI helped revise this documentation and produced the one-move example and verification script. The script reuses the lab's rank calculation and checks the finite experiment. It is separate from the Lean development.
+I chose to start the project with combinatorics and to separate proof exercises from computational evidence. AI suggested the row and column collision counts, identified the permutation pattern in the enumeration, flagged the missing score of 7 and wrote the comparison code and notebook prompts. AI also helped prepare these documents.
 
-## Current investigation
-
-The [rank notebook](docs/six.md) assumes a second course in linear algebra. This describes its intended audience. AI identified the permutation pattern in the search output, highlighted the missing score of 7, checked the distribution using SymPy and drafted the exercises. The notebook leaves the structural proofs to the reader.
+I asked for an elementary proof and for a journal that records how a guess fails. AI identified the corner condition, checked all 18 cases, drafted the counting and elimination arguments and wrote the implementation. [My Research Journal](docs/journal.md) is an AI-assisted retrospective. The worked proof explains the two-mark cases and the scores of the six permutations. I have not recorded an independent proof of the rank step. The remaining lower bound for the other boards rests on enumeration in this project.
 
 For future entries, distinguish the original prediction, the calculation, any hints or code supplied by others, and the argument the author can justify. Record failed attempts with the first step that remains uncertain.

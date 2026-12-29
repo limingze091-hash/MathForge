@@ -1,0 +1,533 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MathForge · Tensor Lab</title>
+<style>h1{overflow-wrap:anywhere} #message{max-height:120px;overflow:auto}
+*{box-sizing:border-box}body{margin:0;background:#f7f7f2;color:#172f35;font:15px/1.5 system-ui,sans-serif}main,header,footer{max-width:1250px;margin:auto;padding:0 4%}header,nav,.row,.actions,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,footer,.row{justify-content:space-between}header{padding-block:19px;border-bottom:1px solid #ced6ce}strong{font: bold 25px Georgia;letter-spacing:-1px}strong i{display:inline-block;width:20px;height:20px;background:repeating-linear-gradient(120deg,#117568 0 3px,transparent 3px 6px);margin-right:8px}small,.cap,footer{font: bold 11px/1.6 monospace;letter-spacing:1.3px;text-transform:uppercase;color:#266d62}h1,h2,h3{font:normal 30px/1.14 Georgia;margin:10px 0}h1{font-size:clamp(34px,4vw,56px);letter-spacing:-1.8px;margin:17px 0 24px}h3{font-size:23px}p{margin:9px 0 15px;color:#41595d}button,input,textarea,select{font:inherit;color:inherit;border:1px solid #cdd7d3;background:white;padding:9px 12px;border-radius:6px;max-width:100%}button,summary,a,select,input[type=range]{cursor:pointer}button,a,summary{font-weight:600;font-size:14px;color:#145e57}button:hover,button.on{background:#e0efeb;border-color:#27776a}.dark,.dark:hover{background:#124e47;color:white;border-color:#124e47}.dark:hover{background:#07695d}button:disabled{opacity:.5;cursor:default}nav button{background:none;border:none}nav{margin-top:30px;gap:6px}nav button.on{background:#154840;color:white}nav button:last-child{border:1px dashed #709386}section,aside{background:#fff;border:1px solid #d9dfda;border-radius:12px;padding:23px;min-width:0}section{margin-bottom:18px}.grid{display:grid;grid-template-columns:minmax(290px, .86fr) minmax(0,1.6fr);gap:19px;align-items:start}aside{margin-bottom:18px}label{font-weight:600;display:block;font-size:13px;margin:13px 0 5px}input,textarea,select{display:block;width:100%;font:14px/1.5 monospace;accent-color:#197e72}textarea{resize:vertical}input[type=range]{padding:0}.fields{display:flex;gap:8px}.fields>*{flex:1;min-width:0}.fields select{flex:.65}details{margin:16px 0;font-size:14px}#run{width:100%;margin-top:18px}#plot{width:100%;display:block;touch-action:pan-y}#viz{background:#fcfdfb;padding-bottom:17px}#viz select{width:auto}#viz label{margin:0}.legend{font-size:12px;color:#41595d}.dot{display:inline-block;border-radius:50%;width:10px;height:10px;background:#168174;margin-right:6px}.rust{background:#d6562e}.readout,pre{padding:13px 15px;background:#edf5f2;font:14px/1.55 monospace;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:6px}#counter{background:#fff1e7;color:#8a391d}#bars{display:flex;gap:4px;align-items:end;height:128px;overflow:auto}#bars button{flex:1;min-width:26px;padding:0;border:0;font:12px monospace}#bars i{background:#86bcb0;display:block;border-radius:3px}#bars .on i{background:#125b53}#bars button:hover i{background:#da774e}#message{position:sticky;top:6px;background:#ffedc1;z-index:5;padding:10px;border-radius:6px;overflow-wrap:anywhere}#message:empty{display:none}footer{padding-block:24px}dialog{max-width:min(620px,95%);max-height:90vh;border:0;padding:30px;border-radius:14px;color:inherit}dialog::backdrop{background:#102d3688}#close{float:right}.num{font:22px Georgia;color:#115c50}#family{overflow-wrap:anywhere}a{display:inline-block}#layout{margin-bottom:18px}#question{font-family:inherit}#intro{max-width:770px;font-size:16px}#inspect{margin-top:12px}#inspect input{padding:6px}#notes{font-family:inherit}summary{padding:5px 0}#reportBody{background:white}#plot [data-id]{cursor:crosshair}#plot [data-id]:hover{stroke:#172f35;stroke-width:2}
+@media(max-width:825px){.grid{display:flex;flex-direction:column;align-items:stretch;gap:0}.grid>div{display:contents}#viz{order:-2}#design{order:-1}header .actions{gap:4px}section,aside{padding:16px}button{padding:8px}nav{margin-top:15px}#plot{min-height:215px}header small{display:none}h1{letter-spacing:-1px}}
+@media print{body>*:not(dialog),dialog button{display:none!important}dialog[open]{position:static;width:100%;max-width:none;max-height:none;overflow:visible;padding:0}dialog::backdrop{background:white}pre{font-size:11px}}
+</style>
+<header><div><strong><i></i>MathForge</strong> &nbsp; <small>Tensor Lab</small></div><div class="actions"><button id="guide">Study guide</button><button id="importBtn">Import</button><input type="file" id="file" accept=".json" style="display:none"><button id="exportBtn" class="dark">Export JSON ↓</button></div></header>
+<main><nav id="projects"></nav><h1 id="headline"></h1><p id="intro"></p><div id="message" role="status"></div>
+<div class="grid"><div>
+<aside id="design"><div class="row"><small>01 / Define</small><button id="reset">Reset</button></div><h3>Build your set</h3>
+<label for="question">Research question</label><textarea rows="2" id="question" maxlength="100"></textarea>
+<div class="fields"><label>Start N<input id="lo" type="number"></label><label>End N<input id="hi" type="number"></label><label>Step<input id="step" type="number"></label></div>
+<label for="min">Each coordinate a, b, c ranges from</label><select id="min"><option value="1">1 to N</option><option value="0">0 to N</option></select>
+<label for="filter">Include triples when</label><textarea id="filter" maxlength="250" rows="2"></textarea>
+<details><summary>Formula guide</summary>Separate conditions with a semicolon. Use &lt;, &gt;, =, !=, &lt;= or &gt;=. Example: a+b+c = N; a &lt; b. Use + − * / ^, abs(x), min(x,y), max(x,y). Write 2*a explicitly. Powers take integers 1–9. N is the current upper limit. n = 2ᵃ3ᵇ5ᶜ and D counts its positive divisors. K = a^a * b^b * c^c with zero factors omitted.</details>
+<small>02 / Test</small><h3>State a conjecture</h3><p>For every included triple, compare your measure F with a bound G.</p>
+<label for="f">Measure F</label><input id="f" maxlength="120">
+<label for="op">Relation</label><select id="op"><option value=">=">≥</option><option value="<=">≤</option><option>=</option><option>&lt;</option><option>&gt;</option><option value="!=">≠</option></select>
+<label for="g">Bound G</label><input id="g" maxlength="120"><button id="run" class="dark">Run experiment →</button></aside>
+<aside><small>Research notes</small><p id="hint"></p><textarea id="notes" rows="5" maxlength="1800" aria-label="Notes" placeholder="What did you expect? What would you change?"></textarea><p id="family"></p><div class="actions"><button id="fork">Fork study</button><button id="report" class="dark">View report</button></div></aside></div>
+<div><section id="viz"><div class="row"><small>Binary tensor / T[a,b,c]</small><select aria-label="View" id="view"><option>3D stack</option><option>2D slice</option></select></div>
+<div class="row"><h2>Tensor explorer</h2><span id="stats" class="num"></span></div>
+<svg viewBox="0 0 620 337" id="plot" aria-label="Tensor of accepted triples"></svg>
+<div class="row legend"><span><i class="dot"></i>Holds &nbsp; <i class="dot rust"></i>Counterexample</span><span>Empty cells fall outside the set</span></div>
+<div class="fields"><label>Size · <span id="sizeLabel"></span><input id="size" type="range" min="0"></label><label>Slice · <span id="sliceLabel"></span><input id="slice" type="range"></label></div>
+<div class="row" id="inspect"><button id="rotate">Rotate axes ↻</button><span class="legend">Select a point to inspect it</span></div><div class="readout" id="point"></div></section>
+<section><small>03 / Evidence</small><h2 id="verdict"></h2><p id="counts"></p><div class="readout" id="counter"></div><button id="locate">Show first failure</button></section>
+<section><div class="row"><small>04 / Pattern discovery</small><button id="csv">Data CSV ↓</button></div><h2>Can you predict the next count?</h2>
+<select id="series" aria-label="Sequence"><option value="count">Included triples</option><option value="fail">Failed tests</option></select>
+<div id="bars"></div><p class="legend">Select a bar to inspect that N. The last two totals are reserved for testing.</p><pre id="formula"></pre>
+<details><summary>How the search works</summary>Subtract neighboring values repeatedly. A constant row suggests a polynomial. We require two equal entries or more in that row and search only through degree four. C(t,k) counts ways to choose k items from t. Even a perfect match on this finite sample can fail later.</details></section></div></div>
+<footer>MathForge · 0.3.0 <button hidden id="offline">Save offline lab ↓</button></footer></main>
+<dialog id="modal"><button id="close">Close ×</button><div id="content"></div></dialog>
+<script>
+/** Finite, three-mode model. All order comparisons use integer arithmetic. */
+(function (root) {
+  'use strict';
+  const primes = [2, 3, 5];
+  const limit = 18;
+
+  function validate(N) {
+    if (!Number.isInteger(N) || N < 1 || N > limit) {
+      throw new RangeError('Choose a total from 1 to 18.');
+    }
+  }
+
+  function measure(v) {
+    if (!Array.isArray(v) || v.length !== 3 || v.some(x => !Number.isInteger(x) || x < 0)) {
+      throw new RangeError('Expected three nonnegative exponents.');
+    }
+    const N = v.reduce((s, a) => s + a, 0);
+    validate(N);
+    const integer = v.reduce((p, a, i) => p * BigInt(primes[i]) ** BigInt(a), 1n);
+    const divisors = v.reduce((p, a) => p * (a + 1), 1);
+    // For fixed N, H = log N - log(key)/N. Zero entries contribute a factor of 1.
+    const key = v.reduce((p, a) => a ? p * BigInt(a) ** BigInt(a) : p, 1n);
+    const entropy = v.reduce((s, a) => a ? s - a / N * Math.log(a / N) : s, 0);
+    return {v: [...v], N, integer: String(integer), divisors, key: String(key),
+      entropy, energy: Math.log(Number(integer))};
+  }
+
+  function enumerate(N) {
+    validate(N);
+    const rows = [];
+    for (let a = 0; a <= N; a++) {
+      for (let b = 0; b <= N - a; b++) rows.push(measure([a, b, N - a - b]));
+    }
+    return rows;
+  }
+
+  function balanced(N) {
+    validate(N);
+    return primes.map((_, i) => Math.floor(N / 3) + Number(i < N % 3));
+  }
+
+  function transfer(v, from, to) {
+    if (from === to || !v[from]) return v.slice();
+    const next = v.slice();
+    next[from]--;
+    next[to]++;
+    return next;
+  }
+
+  function compare(x, y) {
+    if (x.N !== y.N) throw new Error('Use the same total for both triples.');
+    if (x.key === y.key) return null;
+    const [high, low] = BigInt(x.key) < BigInt(y.key) ? [x, y] : [y, x];
+    return {high, low, reversal: high.divisors < low.divisors};
+  }
+
+  // One descending representative per permutation class suffices for these two statistics.
+  function scan(N) {
+    const rows = enumerate(N);
+    const shapes = rows.filter(({v: [a,b,c]}) => a >= b && b >= c);
+    const reversals = [];
+    shapes.forEach((x, i) => {
+      for (const y of shapes.slice(i+1)) {
+        const pair = compare(x, y);
+        if (pair && pair.reversal) reversals.push(pair);
+      }
+    });
+    return {rows, shapes, reversals};
+  }
+
+  function csv(rows) {
+    const head = 'N,a,b,c,n,divisors,entropy_nats,log_energy,entropy_key';
+    return [head, ...rows.map(x => [x.N, ...x.v, x.integer, x.divisors,
+      x.entropy.toFixed(12), x.energy.toFixed(12), x.key].join(','))].join('\r\n') + '\r\n';
+  }
+
+  const api = {primes, limit, measure, enumerate, balanced, transfer, compare, scan, csv};
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.PrimeLab = api;
+})(globalThis);
+
+</script><script>
+/* MathForge research studio. Pure, versioned arithmetic and file protocol.
+   Only this small grammar is evaluated. Student input is never executable code. */
+(function (root) {
+  'use strict';
+  const model = typeof module === 'object' && module.exports ? require('./model.js') : root.PrimeLab;
+  const protocol = 'mathforge/experiment-1';
+  const engine = 'prime-triples/1';
+  const maxBytes = 65536;
+  const ops = {lt:'<', le:'≤', eq:'=', ge:'≥', gt:'>', ne:'≠'};
+  const presets = [
+    {name:'Concentration and divisors', mode:'pairs', f:'a^2 + b^2 + c^2', g:'D', when:'gt', relation:'le', lo:2, hi:12},
+    {name:'Entropy and divisors', mode:'pairs', f:'-K', g:'D', when:'gt', relation:'ge', lo:1, hi:12},
+    {name:'Balanced transfers', mode:'transfer', f:'D', g:'D', when:'gt', relation:'gt', lo:2, hi:12},
+    {name:'A bound on the divisor count', mode:'single', f:'D', g:'(N / 3 + 1)^3', when:'gt', relation:'le', lo:1, hi:18}
+  ];
+  function fail(message) {throw new Error(message)}
+  function validText(value,max,what) {
+    if(typeof value!=='string'||value.length>max||/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/.test(value))
+      fail('Invalid '+what+' (at most '+max+' characters).');
+    return value;
+  }
+  function rat(p,q=1n) {
+    if(q===0n)fail('Division by zero.');
+    if(q<0n){p=-p;q=-q}
+    if(p===0n)return {p:0n,q:1n};
+    if(q!==1n) {
+      let x=p<0n?-p:p, y=q;
+      while(y){const t=x%y;x=y;y=t}
+      p/=x;q/=x;
+    }
+    if(p.toString(2).length>384||q.toString(2).length>384)fail('Value too large. Use smaller powers or a simpler expression.');
+    return {p,q};
+  }
+  function order(x,y) {
+    const delta=x.p*y.q-y.p*x.q;
+    return delta===0n?0:delta>0n?1:-1;
+  }
+  function exact(x){return String(x.p)+(x.q===1n?'':'/'+x.q)}
+  function satisfies(x,op,y) {
+    const cmp=order(x,y);
+    switch(op) {
+      case 'lt':return cmp<0;
+      case 'le':return cmp<=0;
+      case 'gt':return cmp>0;
+      case 'ge':return cmp>=0;
+      case 'eq':return cmp===0;
+      case 'ne':return cmp!==0;
+      default:fail('Unknown comparison.');
+    }
+  }
+  function combine(op,u,v) {
+    if(op==='+')return rat(u.p*v.q+v.p*u.q,u.q*v.q);
+    if(op==='-')return rat(u.p*v.q-v.p*u.q,u.q*v.q);
+    if(op==='*')return rat(u.p*v.p,u.q*v.q);
+    if(op==='/')return rat(u.p*v.q,u.q*v.p);
+    fail('Unknown operator.');
+  }
+
+  // Recursive descent with an explicit token and expression size limit.
+  function compile(formula) {
+    const input=validText(formula,120,'expression').trim().replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-');
+    if(!input)fail('Enter an expression.');
+    const ts=input.match(/\d+(?:\.\d+)?|\.\d+|[A-Za-z]+|[^\s]/g);
+    if(ts.length>80)fail('Use 80 formula tokens or fewer.');
+    let i=0;
+    function take(t){if(ts[i]!==t)return false;i++;return true}
+    function need(t){if(!take(t))fail('Expected “'+t+'” near token '+(i+1)+'.')}
+    function atom(){
+      if(take('(')){const f=sum();need(')');return f}
+      const t=ts[i++];
+      if(!t)fail('The expression is incomplete.');
+      if(/^[0-9.]/.test(t)&&t!=='.'){
+        const digits=(t.split('.')[1]||'').length;
+        const r=rat(BigInt(t.replace('.','')),10n**BigInt(digits));
+        return ()=>r;
+      }
+      if(['a','b','c','N','n','D','K'].includes(t))return env=>env[t];
+      if(['abs','min','max'].includes(t)){
+        need('(');
+        const args=[sum()];while(take(','))args.push(sum());need(')');
+        if(t==='abs'){
+          if(args.length!==1)fail('abs takes one argument.');
+          return env=>{const x=args[0](env);return x.p<0n?rat(-x.p,x.q):x};
+        }
+        if(args.length<2)fail(t+' takes at least two arguments.');
+        return env=>args.map(fn=>fn(env)).reduce((x,y)=>order(x,y)*(t==='min'?1:-1)<=0?x:y);
+      }
+      fail('Unknown symbol “'+t+'”. Use the formula guide.');
+    }
+    function unary(){
+      if(take('-')){const arg=unary();return env=>{const x=arg(env);return rat(-x.p,x.q)}}
+      if(take('+'))return unary();
+      const arg=atom();
+      if(!take('^'))return arg;
+      if(!/^[1-9]$/.test(ts[i]))fail('Use a whole-number power from 1 to 9.');
+      const exponent=BigInt(ts[i++]);
+      return env=>{const x=arg(env);return rat(x.p**exponent,x.q**exponent)};
+    }
+    function chain(next,allowed){
+      let result=next();
+      while(allowed.includes(ts[i])){
+        const op=ts[i++],left=result,right=next();
+        result=env=>combine(op,left(env),right(env));
+      }
+      return result;
+    }
+    function product(){return chain(unary,['*','/'])}
+    function sum(){return chain(product,['+','-'])}
+    const formulaFn=sum();
+    if(i!==ts.length)fail('Unexpected “'+ts[i]+'”. Write multiplication explicitly, e.g. 2*a.');
+    return x=>{
+      const [a,b,c]=x.v;
+      const env={a,b,c,N:x.N,n:x.integer,D:x.divisors,K:x.key};
+      for(const k of Object.keys(env))env[k]=rat(BigInt(env[k]));
+      return formulaFn(env);
+    };
+  }
+
+  function definition(raw){
+    if(!raw || typeof raw!=='object')fail('Missing experimental settings.');
+    const {mode,f,g,when,relation,lo,hi}=raw;
+    if(!['pairs','single','transfer'].includes(mode))fail('Unknown experiment type.');
+    if(!Object.hasOwn(ops,relation)||typeof relation!=='string'||!['gt','eq','lt'].includes(when))fail('Choose a valid comparison.');
+    if(!Number.isInteger(lo)||!Number.isInteger(hi)||lo<1||hi>model.limit||lo>hi)
+      fail('Use whole numbers with 1 ≤ start ≤ end ≤ 18.');
+    return {mode,f:validText(f,120,'F').trim(),g:validText(g,120,'G').trim(),when,relation,lo,hi};
+  }
+  function run(raw){
+    const config=definition(raw);
+    const {mode,f,g,lo,hi,relation,when}=config;
+    function evaluator(expr,name) {
+      let fn;
+      try{fn=compile(expr)}catch(e){fail(name+' · '+e.message)}
+      return x=>{try{return fn(x)}catch(e){fail(name+' at ('+x.v.join(', ')+') · '+e.message)}};
+    }
+    const F=evaluator(f,'F'),G=evaluator(g,'G');
+    const groups=[];
+    for(let N=lo;N<=hi;N++){
+      const states=model.enumerate(N).map(x=>({...x,F:F(x),G:G(x)}));
+      const examples=[],violations=[];
+      let tests=0;
+      function check(A,B,left,right) {
+        tests++;
+        if(!examples.length)examples.push({A,B});
+        if(!satisfies(left,relation,right))violations.push({A,B});
+      }
+      if(mode==='single'){
+        for(const a of states)check(a,null,a.F,a.G);
+      }else if(mode==='pairs'){
+        for(const a of states)for(const b of states){
+          if(a!==b && satisfies(a.F,when,b.F))check(a,b,a.G,b.G);
+        }
+      }else{
+        const byTriple=new Map(states.map(x=>[x.v.join(),x]));
+        for(const before of states)for(let i=0;i<3;i++)for(let j=0;j<3;j++){
+          if(before.v[i]-before.v[j]<2)continue;
+          const after=byTriple.get(model.transfer(before.v,i,j).join());
+          check(before,after,after.F,before.G);
+        }
+      }
+      groups.push({N,states,examples,violations,tests});
+    }
+    const tests=groups.reduce((s,r)=>s+r.tests,0);
+    const failures=groups.reduce((s,r)=>s+r.violations.length,0);
+    const first=groups.find(r=>r.violations.length);
+    return {config,groups,tests,failures,first:first?.N??null};
+  }
+
+  function summary(result){
+    return result.groups.map(r=>{
+      const ex=r.violations[0];
+      return {N:r.N,states:r.states.length,tests:r.tests,failures:r.violations.length,
+        first:ex?[ex.A.v,ex.B?.v??null]:null};
+    });
+  }
+  function claim(c){
+    if(c.mode==='single')return 'F(x) '+ops[c.relation]+' G(x)';
+    if(c.mode==='transfer')return 'F(after) '+ops[c.relation]+' G(before)';
+    return 'If F(A) '+ops[c.when]+' F(B), then G(A) '+ops[c.relation]+' G(B)';
+  }
+  function metadata(raw){
+    if(!raw||typeof raw!=='object')fail('Missing study details.');
+    const title=validText(raw.title,90,'title').trim();
+    if(!title)fail('Enter an experiment title.');
+    return {title,notes:validText(raw.notes,1800,'notes'),derivedFrom:validText(raw.derivedFrom,90,'source title')};
+  }
+  function pack(result,record){
+    return {format:protocol,engine,record:metadata(record),config:result.config,expected:summary(result)};
+  }
+  function equal(a,b) {
+    if(a===b)return true;
+    if(!a||!b||typeof a!=='object'||typeof b!=='object'||Array.isArray(a)!==Array.isArray(b))return false;
+    return Object.keys(a).length===Object.keys(b).length && Object.keys(a).every(k=>Object.hasOwn(b,k)&&equal(a[k],b[k]));
+  }
+  function unpack(text){
+    if(typeof text!=='string'||text.length>maxBytes)fail('Select a MathForge JSON file up to 64 KiB.');
+    let doc;
+    try{doc=JSON.parse(text.replace(/^\uFEFF/,''))}catch{fail('Invalid JSON. Choose a MathForge experiment file.')}
+    if(doc?.format!==protocol||doc.engine!==engine)fail('Unsupported format or model version. Use a MathForge v1 experiment file.');
+    const record=metadata(doc.record);
+    const result=run(doc.config);
+    return {result,record,verified:equal(summary(result),doc.expected)};
+  }
+  function exportTable(result,failOnly=false){
+    const rows=[failOnly?'N,a,b,c,F_A,G_A,a2,b2,c2,F_B,G_B':'N,a,b,c,n,D,K,F,G'];
+    for(const r of result.groups){
+      if(failOnly){
+        for(const {A,B} of r.violations) rows.push([r.N,...A.v,exact(A.F),exact(A.G),...(B?[...B.v,exact(B.F),exact(B.G)]:['','','','',''])].join(','));
+      }else{
+        for(const x of r.states)rows.push([r.N,...x.v,x.integer,x.divisors,x.key,exact(x.F),exact(x.G)].join(','));
+      }
+    }
+    return rows.join('\r\n')+'\r\n';
+  }
+  const api={satisfies,presets,compile,run,summary,pack,unpack,claim,exact,exportTable,ops,engine,protocol,maxBytes};
+  if(typeof module==='object'&&module.exports)module.exports=api;
+  else root.StudyEngine=api;
+})(globalThis);
+
+</script><script>
+/* A finite binary tensor, indexed by ordered triples. No dynamic code. */
+(function(root){
+const E=typeof module==='object'?require('./study-engine.js'):root.StudyEngine
+const ops=['<','<=','=','>=','>','!='],keys=['lt','le','eq','ge','gt','ne']
+const presets=[
+ ['Triangle density','How often do three lengths form a triangle?','a+b+c > 2*max(a,b,c)',1,1,10,1,'a+b+c','>=','2*max(a,b,c)+2','Compare the count with N³. Does the fraction approach a limit? Check the gap between the longest side and the sum of the other two.','A triangle needs the two shorter lengths to add up to more than the longest. We count different orders separately.'],
+ ['Integer partitions','How many ways can N split into three parts?','a+b+c = N; a <= b; b <= c',1,3,15,1,'c-a','<=','N/2','Ordering removes duplicates. Try a step of 6 with totals 3 through 39. Can you explain why a different step changes the pattern?','Each point is one partition into exactly three positive parts. For 6, the possibilities are (1,1,4), (1,2,3) and (2,2,2).'],
+ ['Prime exponents','Which exponents give the most divisors?','a+b+c = N',0,1,12,1,'D','<=','(N/3+1)^3','Try replacing the bound with 2*N. For the original bound, apply the arithmetic–geometric mean inequality to a+1, b+1 and c+1.','Let n = 2ᵃ × 3ᵇ × 5ᶜ. Each divisor chooses an exponent from zero up to the matching exponent. The number of choices is D = (a+1)(b+1)(c+1).'],
+ ['Custom study','Which triples belong to your set?','a^2+b^2 = c^2',1,4,14,1,'c','<=','10','Change the filter or the bound. What happens if you require a ≤ b? Explain whether order should matter.','Define a set by conditions on a, b and c. The starter filter picks right triangles with integer sides. Replace it with your own conditions.']
+]
+function preset(i){
+ const [name,title,filter,min,lo,hi,step,f,op,g]=presets[i]
+ return {i,title,filter,min,lo,hi,step,f,op,g,notes:'',parent:'',series:'count'}
+}
+function validate(d){
+ if(!d||![0,1,2,3].includes(d.i)||![0,1].includes(d.min)||!ops.includes(d.op)||!['count','fail'].includes(d.series))throw Error('Invalid study settings.')
+ for(let [k,n] of Object.entries({title:100,filter:250,f:120,g:120,notes:1800,parent:100}))if(typeof d[k]!=='string'||d[k].length>n||(!['notes','parent'].includes(k)&&!d[k].trim()))throw Error('Check '+k+' (limit '+n+').')
+ if(![d.lo,d.hi,d.step].every(Number.isInteger)||d.lo<1||d.hi>40||d.lo>d.hi||d.step<1||d.step>40)throw Error('Use integers from 1 to 40, with start ≤ end.')
+}
+function fit(rows,key){
+ let y=rows.map(r=>r[key]),m=y.length-2
+ if(m<3)return {text:'Use at least five sampled totals to search for a formula.'}
+ let v=y.slice(0,m),coef=[]
+ for(let j=0;j<=4&&v.length>=2;j++){
+  coef.push(v[0])
+  if(v.every(x=>x===v[0])){
+   const predict=t=>{let s=0,b=1;coef.forEach((x,i)=>{if(i)b=b*(t-i+1)/i;s+=x*b});return s}
+   let formula=coef.map((x,i)=>!x?'':(x<0?' − ':' + ')+Math.abs(x)+(i===0?'':i===1?'t':' C(t,'+i+')')).join('').replace(/^ \+ /,'')||'0'
+   let tests=[m,m+1].map(i=>[rows[i].N,predict(i),y[i]])
+   return {formula,tests,text:'Degree '+j+' candidate from '+m+' points. '+(tests.every(([,a,b])=>a===b)?'Both held-out values match. This is evidence only.':'Rejected by held-out data.')}
+  }
+  v=v.slice(1).map((x,i)=>x-v[i])
+ }
+ return {text:'No stable differences through the available orders (up to 4). Try a longer range or a different step.'}
+}
+function run(d){
+ validate(d)
+ const rules=d.filter.split(';').map(s=>{
+  let t=s.split(/(<=|>=|!=|=|<|>)/)
+  if(t.length!==3)throw Error('Use one comparison per condition. Separate conditions with a semicolon.')
+  let l=E.compile(t[0]),r=E.compile(t[2])
+  return x=>E.satisfies(l(x),keys[ops.indexOf(t[1])],r(x))
+ })
+ const F=E.compile(d.f),G=E.compile(d.g),op=keys[ops.indexOf(d.op)],rows=[]
+ let size=0
+ for(let N=d.lo;N<=d.hi;N+=d.step)size+=(N-d.min+1)**3
+ if(size>260000)throw Error('Over 260,000 cells. Increase the step or shorten the range.')
+ for(let N=d.lo;N<=d.hi;N+=d.step){
+  let points=[],fail=0,first=null
+  for(let a=d.min;a<=N;a++)for(let b=d.min;b<=N;b++)for(let c=d.min;c<=N;c++){
+   let x={v:[a,b,c],N,integer:2n**BigInt(a)*3n**BigInt(b)*5n**BigInt(c),divisors:(a+1)*(b+1)*(c+1),key:1}
+   if(/K/.test(d.filter+d.f+d.g))x.key=x.v.reduce((p,q)=>p*BigInt(q)**BigInt(q),1n)
+   try{
+    if(!rules.every(rule=>rule(x)))continue
+    const l=F(x),r=G(x),bad=!E.satisfies(l,op,r)
+    const p={a,b,c,f:E.exact(l),g:E.exact(r),bad}
+    if(bad){fail++;first??=p}
+    points.push(p)
+   }catch(e){throw Error('N = '+N+' at ('+x.v.join(', ')+'). '+e.message)}
+  }
+  rows.push({N,points,count:points.length,fail,first})
+ }
+ return rows
+}
+const summary=rows=>rows.map(({N,count,fail,first})=>[N,count,fail,first?[first.a,first.b,first.c,first.f,first.g]:null])
+const pack=(d,r)=>({format:'mathforge/tensor-1',config:d,expected:summary(r)})
+function unpack(x){
+ if(x?.format!=='mathforge/tensor-1')throw Error('Choose a Tensor Lab JSON file. For earlier experiments use Prime Studio.')
+ const d=Object.fromEntries(Object.keys(preset(0)).map(k=>[k,x.config?.[k]])),r=run(d)
+ return {d,r,match:JSON.stringify(summary(r))===JSON.stringify(x.expected)}
+}
+const api={presets,preset,run,pack,unpack,fit}
+if(typeof module==='object')module.exports=api
+else root.Lab=api
+})(globalThis)
+
+</script><script>
+const $=id=>document.getElementById(id), say=(id,s)=>$(id).textContent=s
+let d,rows,axis=0,dirty=false,selected
+const fields=['lo','hi','step','min','filter','f','op','g']
+function download(name,data,type='text/plain'){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+function info(s){say('message',s)}
+function show(){
+ const meta=Lab.presets[d.i]
+ for(let k of fields)$ (k).value=d[k]
+ $('notes').value=d.notes;$('question').value=d.title;$('series').value=d.series
+ say('headline',d.title);say('intro',meta[11]);say('hint',meta[10]);say('family',d.parent?'Forked from “'+d.parent+'”':'')
+ Array.from($('projects').children).forEach((b,i)=>b.classList.toggle('on',d.i===i))
+ $('size').max=rows.length-1;$('size').value=rows.length-1
+ let total=rows.reduce((s,r)=>s+r.count,0),fail=rows.reduce((s,r)=>s+r.fail,0),first=rows.find(r=>r.first),p=first?.first
+ say('verdict',fail?'Conjecture disproved':total?'No counterexample in this search':'No eligible triples')
+ say('counts',total.toLocaleString('en-US')+' tests · '+fail.toLocaleString('en-US')+' failures · '+rows.length+' sampled sizes · '+rows.filter(r=>!r.count).length+' empty sets')
+ $('counter').hidden=$('locate').hidden=!p
+ if(p)say('counter','First failure at N = '+first.N+'  ·  ('+[p.a,p.b,p.c].join(', ')+')\nF = '+p.f+'    G = '+p.g+'\nThe comparison '+p.f+' '+d.op+' '+p.g+' is false.')
+ dirty=false;info('');pattern();resize()
+}
+function start(i){d=Lab.preset(i);rows=Lab.run(d);show()}
+function safeSwitch(){return !dirty&&!d.parent&&!$("notes").value||confirm('Replace this study? Export first to keep your work.')}
+Lab.presets.forEach(([name],i)=>{let b=document.createElement('button');b.textContent=i===3?'+ '+name:'0'+(i+1)+'   '+name;b.onclick=()=>{if(safeSwitch())start(i)};$('projects').append(b)})
+$('reset').onclick=()=>{if(safeSwitch())start(d.i)}
+for(let k of [...fields,'question'])$(k).oninput=()=>{dirty=true;info('Settings changed. Run again to update the results below.')}
+function run(){
+ try{
+  const next={...d,title:$('question').value.trim(),notes:$('notes').value}
+  for(let k of fields)next[k]=['lo','hi','min','step'].includes(k)?Number($(k).value||NaN):$(k).value
+  const result=Lab.run(next);d=next;rows=result;show();info('Run complete. Evidence and the model have been updated.');return true
+ }catch(e){info(e.message+' Previous results remain displayed.');return false}
+}
+function ready(){d.notes=$('notes').value;return !dirty||run()}
+$('run').onclick=()=>{if(run())$('verdict').scrollIntoView({block:'center'})}
+function pattern(){
+ const key=d.series,fit=Lab.fit(rows,key),max=Math.max(1,...rows.map(r=>r[key]))
+ $('bars').innerHTML=rows.map((r,i)=>'<button aria-label="N '+r.N+' count '+r[key]+'" title="'+r[key]+'" data-row="'+i+'"><i style="height:'+Math.max(2,r[key]/max*81)+'px"></i>'+r.N+'</button>').join('')
+ say('formula',fit.text+(fit.formula?'\n\ny = '+fit.formula+'\nt = (N − '+d.lo+') / '+d.step+'\n'+fit.tests.map(([n,a,b])=>'N = '+n+'   predicted '+a+'   observed '+b).join('\n'):''))
+}
+$('series').onchange=()=>{d.series=$('series').value;pattern();draw()}
+$('bars').onclick=e=>{let b=e.target.closest('button');if(b){$('size').value=b.dataset.row;resize();$('viz').scrollIntoView()}}
+const axes=()=>['abc','bca','cab'][axis],current=()=>rows[+$('size').value]
+function resize(){
+ let r=current();$('slice').min=d.min;$('slice').max=r.N
+ $('slice').value=Math.ceil((r.N+d.min)/2);selected=null;draw()
+}
+function draw(){
+ const r=current(),[x,y,z]=axes(),s=+$('slice').value,n=r.N-d.min+1,flat=$('view').selectedIndex===1
+ say('sizeLabel','N = '+r.N);say('sliceLabel',z+' = '+s)
+ Array.from($('bars').children).forEach((b,i)=>b.classList.toggle('on',i===+$('size').value))
+ const list=r.points.filter(p=>p[z]===s),shown=flat?list:r.points
+ say('stats',shown.length+' / '+(flat?n*n:n**3)+' · '+(100*shown.length/(flat?n*n:n**3)).toFixed(1)+'%')
+ const pos=(a,b,c)=>flat?[310+264*((a)/n-.5),154+264*(.5-b/n)]:[310+230*(a-b)/n,178+86*((a+b)/n-1)-146*(c/n-.5)]
+ let svg='',front=''
+ function tile(a,b,c){return [[a,b],[a+1,b],[a+1,b+1],[a,b+1]].map(q=>pos(...q,c).join(',')).join(' ')}
+ if(!flat){
+ for(let a of [0,n])for(let b of [0,n])svg+='<polyline points="'+pos(a,b,0).join(',')+' '+pos(a,b,n).join(',')+'" stroke="#b7cbca" stroke-dasharray="3 4"/>'
+ }
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++)front+='<polygon points="'+tile(i,j,s-d.min+.5)+'" fill="#e3eeeb" fill-opacity=".62" stroke="white" stroke-width=".8"/>'
+ r.points.forEach((p,i)=>{
+  let a=p[x]-d.min,b=p[y]-d.min,c=p[z]-d.min,active=p[z]===s
+  if(!active&&flat)return
+  let [u,v]=pos(a+.5,b+.5,c+.5),color=p.bad?'#d6562e':'#11776c'
+  if(active)front+='<polygon data-id="'+i+'" points="'+tile(a,b,c+.5)+'" fill="'+color+'" stroke="'+(selected===p?'#152932':'white')+'" stroke-width="'+(selected===p?3:1)+'"/>'
+  else svg+='<circle data-id="'+i+'" cx="'+u+'" cy="'+v+'" r="'+Math.max(1.2,Math.min(8,57/n))+'" fill="'+color+'" opacity=".44"/>'
+ })
+ $('plot').innerHTML=svg+front+'<g fill="#335952" font-family="monospace" font-size="16"><text x="45" y="30">'+(flat?y+' ↑':z+' ↑')+'</text><text x="50" y="306">'+(flat?'':y+' ↙')+'</text><text x="512" y="306">'+x+(flat?' →':' ↘')+'</text></g>'
+ inspect(selected||list[0])
+}
+function inspect(p){say('point',p?'('+[p.a,p.b,p.c].join(', ')+')   F = '+p.f+'   G = '+p.g+'   '+(p.bad?'Fails':'Holds'):'Empty slice. Change the layer or size.')}
+$('plot').onclick=e=>{let p=current().points[e.target.dataset.id];if(p){selected=p;$('slice').value=p[axes()[2]];draw()}}
+$('plot').onpointerover=e=>{let p=current().points[e.target.dataset.id];if(p)inspect(p)}
+$('plot').onpointerleave=()=>inspect(selected||current().points.find(p=>p[axes()[2]]===+$('slice').value))
+$('size').oninput=resize;$('slice').oninput=()=>{selected=null;draw()};$('rotate').onclick=()=>{axis=(axis+1)%3;resize()};$('view').onchange=draw
+$('locate').onclick=()=>{let i=rows.findIndex(r=>r.fail);$('size').value=i;resize();selected=rows[i].first;$('slice').value=selected[axes()[2]];draw();$('viz').scrollIntoView()}
+$('exportBtn').onclick=()=>{if(ready())download('mathforge-study.json',JSON.stringify(Lab.pack(d,rows),null,2),'application/json')}
+$('csv').onclick=()=>{if(ready())download('evidence.csv',['N,eligible,failures,a,b,c,F,G',...rows.map(r=>[r.N,r.count,r.fail,...(r.first?[r.first.a,r.first.b,r.first.c,r.first.f,r.first.g]:['','','','',''])].join(','))].join('\n'),'text/csv')}
+$('importBtn').onclick=()=>$('file').click()
+$('file').onchange=async()=>{
+ let f=$('file').files[0];$('file').value=''
+ if(!f||!safeSwitch())return
+ try{
+ if(f.size>65536)throw Error('Select a JSON file under 64 KB.')
+ const x=Lab.unpack(JSON.parse(await f.text()));d=x.d;rows=x.r;show();info(x.match?'Reproduced. Counts and first failures match.':'Mismatch. Showing recalculated results only.')
+ }catch(e){info('Import failed. '+e.message)}
+}
+$('fork').onclick=()=>{if(!ready())return;let parent=d.title;d={...d,parent,title:('Fork · '+parent).slice(0,100)};show();info('Fork created. Change a rule and rerun. Export to keep the new version.');$('question').focus()}
+$('close').onclick=()=>$('modal').close()
+function modal(title,txt,buttons=[]){
+ let h=document.createElement('h2'),pre=document.createElement('pre');h.textContent=title;pre.textContent=txt;$('content').replaceChildren(h)
+ for(let [name,fn] of buttons){let b=document.createElement('button');b.textContent=name;b.onclick=fn;$('content').append(b)}
+ $('content').append(pre);$('modal').showModal();$('modal').scrollTop=0
+}
+$('report').onclick=()=>{
+ if(!ready())return
+ const report=['MathForge / Tensor Lab 0.3.0',d.title,d.parent?'Derived from '+d.parent:'','METHOD','N from '+d.lo+' to '+d.hi+' in steps of '+d.step+'. Each axis runs from '+d.min+' to N inclusive. Ordered integer triples.','Include if '+d.filter,'F = '+d.f+'   G = '+d.g,'Claim for all included triples: F '+d.op+' G','', $('verdict').textContent,$('counts').textContent,$('counter').hidden?'':$('counter').textContent,'','N / included / failures',...rows.map(r=>[r.N,r.count,r.fail].join(' / ')),'','CANDIDATE FOR '+d.series.toUpperCase(),$('formula').textContent,'','DISCUSSION',d.notes||'No notes recorded.','','LIMITS','Enumeration covers only the listed sizes. An empty set offers no test. A single failure refutes the stated universal claim. A fitted polynomial is conjectural.','Reproduce by importing the accompanying JSON in Tensor Lab.'].join('\n')
+ modal('Research report',report,[['Save text',()=>download('research-report.txt',report)],['Print / PDF',()=>window.print()]])
+}
+$('guide').onclick=()=>modal('Field guide',`01   Choose a project
+Pick a guided question or Custom study. Predict an answer before changing the settings. Enter your own research question if you change the model. The text is a label. The rules below it control the mathematics.
+
+02   Define a binary tensor
+T[a,b,c] is 1 when the triple passes every filter and 0 otherwise. A colored tile means membership. Orange means the included point violates your claim. Rotate axes or switch to a flat slice to explore a single layer.
+
+03   Search for a counterexample
+Use N from 1 to 40, with up to 260,000 cells per run. We check all eligible triples in increasing N, then a, b and c, with exact fractions. Click Show first failure to inspect the arithmetic. Undefined expressions stop the run.
+
+04   Find a pattern
+Use at least five sizes. Compare counts, change the step and test the candidate on new data. Can you prove it by counting?
+
+05   Reproduce
+Export JSON before leaving the page. Files include your notes, so leave out personal details. Import reruns the study. Fork keeps the source title and lets you revise a copy. Share both the report and JSON.
+
+This is a finite introduction to tensor representations. It implements neither arithmetic tensor geometry nor a general proof solver.`)
+$('offline').onclick=()=>{let a=document.createElement('a');a.href='MathForge-Lab.html';a.download='MathForge-Lab.html';a.click()}
+start(0)
+
+</script></html>

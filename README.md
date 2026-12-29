@@ -1,8 +1,43 @@
 # MathForge
 
-A personal mathematics lab for testing conjectures and finding the step a proof still needs.
+**A personal laboratory for experimental mathematics**
 
-[Open the lab](https://mathforge-proof-lab.vercel.app/#home) · [Try the first challenge](https://mathforge-proof-lab.vercel.app/#research/challenge) · [How to contribute](CONTRIBUTING.md) · [Watch the 77-second guide](https://mathforge-proof-lab.vercel.app/guide.mp4)
+Start with a question you can test. Change one object, make a prediction and try to break it. Save the step you can justify and the question you still have.
+
+[Open MathForge](https://mathforge-proof-lab.vercel.app/#home) · [Voting and chalk](docs/invitations.md) · [My Research Journal](docs/journal.md) · [Experiment notes](docs/six.md) · [How to contribute](CONTRIBUTING.md) · [77-second guide](https://mathforge-proof-lab.vercel.app/guide.mp4)
+
+## Why I built MathForge
+
+In 2025, four classmates and I studied a sound we knew from school. What makes chalk scraping a board so annoying? We modeled contact area and related it to a measure of annoyance. Even after fitting a curve, a question remained. How much could one measurement change the answer?
+
+In my later voting paper, I asked how many voters would need to switch to fixed alternative ballots to change an election result. I found two examples in which the same three rules appear in opposite orders of robustness. The definition of a measure determines what we can conclude from it.
+
+Those projects help explain what I want students to do here. Choose something to measure, question a result and leave an experiment another person can check. My work with AI on tensor problems added a further question about the limits of a proof.
+
+## Two open invitations
+
+[Read the exact rules and data](docs/invitations.md) · [Open a public observation](https://github.com/limingze091-hash/MathForge/issues/new?template=observation.yml)
+
+- **Voting.** The paper gives two of six strict rankings. Can you construct a third? Try the three- or four-voter editor in **Voting** on the home page. Explain why your smallest set of changed ballots really is minimal.
+- **Chalk and sound.** Remove one group of measurements. Does the fitted minimum stay strictly inside the original range? Report one counterexample or check the discrepancy between our printed equation and a fresh fit.
+
+Open [MathForge.html](MathForge.html) and scroll to **What makes a good measure?** Both labs work offline. You can attach your inputs and result to a private journal entry before deciding what to share.
+
+The two papers predate these classroom activities. AI helped develop the follow-up questions, interactive proofs and code. The [source notes](docs/invitations.md) identify the authors and pages behind each activity. The original papers are not bundled here.
+
+## My Research Journal
+
+**[Two squares, no collisions. Why did the score change?](docs/journal.md)**
+
+I wanted a student who had never studied matrices to be able to challenge a result about rank. Boards 10 and 20 have two marks each. Neither has a collision. Why does one score 9 and the other 8?
+
+[Read the illustrated entry](docs/My-Research-Journal.pdf) or open **My Research Journal** in [MathForge.html](MathForge.html). Try a prediction, switch among all 18 two-mark examples and follow the [elementary proof](docs/journal.md#elementary-proof). The entry credits AI assistance and identifies the step that still needs an argument. Choose **Write your own entry** to record a different attempt privately.
+
+## From binary patterns to permutations
+
+Find three squares on a 3 × 3 board with no two in the same row or column. How many different arrangements can you construct? What changes on a 4 × 4 board?
+
+The **Investigate the pattern** link in [the offline edition](MathForge.html) opens a counting lab. Download the HTML file and open it in your browser. The permanent site may still serve the previous edition until redeployment. Save an argument or a failed conjecture in My Notebook. The original four levels, custom lesson editor, proof trees and research workspaces remain available.
 
 ## Can moving one square change the score?
 
@@ -23,11 +58,17 @@ In both trials the second mask selects only the upper-left corner and has weight
 
 </details>
 
-## Research notebook
+## Three parts of the investigation
 
-[**Rank Minimization and Permutation Structures in Binary Tensor Models**](docs/six.md) is a working investigation for readers familiar with matrix rank and null spaces. Start with a puzzle from the enumeration. Six boards score 6, ten score 8, and **none scores 7**. What rules out the missing value?
+| Part | What you can do | Status |
+| --- | --- | --- |
+| [Count pairs](docs/six.md#count) | Relate collision-free boards to permutations. Try a proof in both directions. | Proof exercise |
+| [Learn matrix rank](docs/six.md#learn) | Compare two boards with the same cell count and collision count. | Finite computation with a reproducible counterexample |
+| [Explore further](docs/six.md#explore) | Explain why the six permutations score 6. Can another board score less than 8? | [Worked proof for permutations](docs/journal.md#why-the-six-permutations-score-6). Excluding the other boards still relies on enumeration. |
 
-The notebook defines the two matrices, gives a hand calculation to try and separates the finite search from questions about larger boards. New arguments belong in the notebook with their assumptions and credits.
+The [experiment script](experiments/six.mjs) checks all 511 nonempty first masks. The [research notes](docs/six.md) separate these observations from the advanced AI-assisted arguments.
+
+Pattern searches save the tested claim, the matching boards with their scores and your observation together. Open **My Notebook → Binary patterns** to replay the comparison. Choose **Journal entry** to reflect privately or **Use in research note** to prepare a workshop draft. Only the separate submission step sends a note for review.
 
 ## How to Contribute
 
@@ -41,13 +82,18 @@ The public lab saves work in your browser. Exporting a file leaves it on your de
 
 Prefer an open discussion? [Post a public mathematical observation on GitHub](https://github.com/limingze091-hash/MathForge/issues/new?template=observation.yml). For lesson ideas, corrections and a worked example, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Why I built it
+## Two ideas I’d like to take further
 
-I started by asking AI to help me work through tensor problems beyond my coursework. I kept coming back to one question. If Lean checked an argument, had we actually proved the statement we started with?
+I proposed the approaches below and talked them through with an OpenAI model. Both investigations began outside MathForge. One question kept coming up. Did the statement checked in Lean still match the question we started with?
 
-In the Three-Cut investigation, the distinction mattered. A reduction stood on its own, but a cancellation bound still depended on an assumption called `Directional72`. I wanted a place where someone else could see exactly where the argument stopped and try a smaller question.
+- **[CircleCore](https://mathforge-proof-lab.vercel.app/#research/circlecore).** I suggested trying to prove the disk inequality directly. The remaining case is called `HighOverlapCore`. Can the two rank constraints rule out a point that the numerical bounds alone allow?
+- **[Three-Cut](https://mathforge-proof-lab.vercel.app/#frontier).** I suggested trying arithmetic tensor geometry. The reduction to two cuts stands on its own. The cancellation estimate still assumes `Directional72`. Can you prove a useful bound without that assumption, even in a special case?
 
-Both investigations began outside MathForge. I chose the problems, designed the learning sequence and directed revisions. AI designed the interface, implemented the website, developed the advanced derivations and wrote the Lean formalizations. [Read the division of work](CONTRIBUTIONS.md).
+The AI developed the advanced derivations and wrote the Lean formalizations. I haven’t independently checked every step. [Read the research record](https://mathforge-proof-lab.vercel.app/#research/background) or [see who contributed what](CONTRIBUTIONS.md).
+
+I’m still learning the mathematics behind tensor ranks and the estimates used here. I’ll return to these proofs when I can work through the arguments on my own. I think both ideas are worth pursuing, and I’d love to see where others can take them.
+
+[Share a calculation, a missing step or a counterexample](https://github.com/limingze091-hash/MathForge/issues/new?template=observation.yml). Please include your assumptions so someone else can check your idea.
 
 ## Explore the lab
 
@@ -69,11 +115,16 @@ Neither general problem is solved here. The six-pattern experiment concerns a fi
 
 | Date | Milestone |
 | --- | --- |
+| August 2025 | Team paper on chalk, contact area and annoyance. |
 | September 2026 | I began thinking about AI-assisted mathematical exploration. This date is from memory. |
+| September 27, 2026 | Manuscript on fixed-alternative voting robustness. |
 | By December 27, 2026 | The Three-Cut investigation had produced partial results in a restricted model. |
 | By December 28, 2026 | The CircleCore investigation had isolated a remaining case. The lab had grown from individual experiments into four learning levels, notebooks and lesson authoring. The first working version is undated. |
 | December 28, 2026 (Pacific time, December 29 UTC) | I published the documentation and source archive on GitHub. |
 
 ## Run locally
 
-[Download the source archive](MathForge-GitHub-Ready.zip), extract it and run `python3 -m http.server 8000 --directory site` inside the MathForge directory. Visit http://localhost:8000. The static edition supports local experiments and exports. [Technical documentation](docs/TECHNICAL.md)
+Download this repository using **Code → Download ZIP**, extract it and run `python3 -m http.server 8000 --directory site` from the repository root. Visit http://localhost:8000. The static edition supports local experiments and exports. [Technical documentation](docs/TECHNICAL.md)
+
+
+For supervised collaboration, see [Research Rooms](ROOMS.md). For the separate editorial workshop, see [the workshop guide](workshop/README.md).

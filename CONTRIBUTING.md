@@ -1,5 +1,7 @@
 # Contributing to MathForge
 
+For **Voting** or **Chalk and sound**, use [these invitations](docs/invitations.md). Choose **Copy reproducible result** and paste your record into the GitHub observation form. These records are separate from the workshop JSON files.
+
 Start with one board, one claim or one confusing step. You can contribute without solving the full problem.
 
 ## Choose where your work goes
@@ -12,6 +14,13 @@ Start with one board, one claim or one confusing step. You can contribute withou
 | Report a bug or suggest a correction | [New issue](https://github.com/limingze091-hash/MathForge/issues/new) | Public immediately |
 
 Use a pen name or leave the workshop byline blank. GitHub displays your account name. Keep names of classmates, school details, contact information and private drafts out of public submissions.
+
+## From an experiment to a note
+
+After a search in **Investigate the pattern**, write what you noticed and select **Save observation**. The result stays attached when you inspect either board. Changing the board manually starts a different trial. For the two-board example, the workshop attaches the first board and records both board IDs, scores and settings in the reasoning field.
+
+- **Journal entry** adds this evidence to a private seven-question draft. Choose **Save entry** to keep a snapshot or **Export draft as Markdown** for your own copy.
+- **Use in research note** opens a separate draft for a nonempty 3 × 3 board. Finish the reasoning, open question and credit fields. Then follow the steps below. A personal journal export and a pattern archive have different formats from the workshop note.
 
 ## A worked note
 

@@ -1,0 +1,168 @@
+Source comparison passed for the frozen base and all 14 extensions.
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Compiling CircleCoreDirect.lean with warnings treated as errors
+'FourCycle.diagonal_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.cycle_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.finite_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.diagonal_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.target_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.row_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.total_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.support_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.price_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.sector_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.proj_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.available' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.reduce_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.alpha_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.small_to_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.terminal_placement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.eventual_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.uniform_necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.necessary_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.finite_5300' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.manuscript_4991' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.failure_is_extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.directional72_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.directional72_up_to_sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.wire_discount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.two_price_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.directional72_of_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.orbit_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.orbit_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.sample_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.sample_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.amplify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.comparison_of_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.directional72_of_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.directional72_iff_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.directional72_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+def FourCycle.Directional72 : (F : Type) → [RCLike F] → Prop :=
+fun F [RCLike F] =>
+  ∀ (d : ℕ),
+    2 ≤ d →
+      ∀ (a b c e : FourCycle.PlaneVec),
+        FourCycle.unitDir a →
+          FourCycle.unitDir b →
+            FourCycle.unitDir c →
+              FourCycle.unitDir e →
+                ∀ (t : ℝ),
+                  0 < t →
+                    ∀ (U V : FourCycle.Tensor F d),
+                      U + V ≠ 0 →
+                        FourCycle.hasGap d (FourCycle.flatB U).rank (FourCycle.length2D (b - e)) t →
+                          FourCycle.hasGap d (FourCycle.flatD V).rank (FourCycle.length2D (a + b + c + e)) t →
+                            ‖inner F (FourCycle.cycle F d) (U + V)‖ ^ 2 ≤
+                              2 / ↑d ^ (t ^ 2 / 16) * (‖FourCycle.cycle F d‖ * ‖U + V‖) ^ 2
+def FourCycle.CircleCore : (F : Type) → [RCLike F] → Prop :=
+fun F [RCLike F] =>
+  ∀ (d : ℕ),
+    16 < d →
+      ∀ (U V : FourCycle.Tensor F d),
+        U ≠ 0 →
+          V ≠ 0 →
+            U + V ≠ 0 →
+              0 < ‖inner F (FourCycle.cycle F d) (U + V)‖ →
+                inner ℝ U V < -(127 / 128) * ‖U‖ * ‖V‖ →
+                  (2 * FourCycle.ratioSq (U + V)) ^ 7 * ‖U + V‖ ^ 2 < ‖U‖ ^ 2 + ‖V‖ ^ 2 →
+                    4 ≤
+                      FourCycle.disk (FourCycle.rate d (FourCycle.flatB U).rank)
+                        (FourCycle.rate d (FourCycle.flatD V).rank) (FourCycle.toll (U + V))
+def FourCycle.FixedAccuracy : (F : Type) → [RCLike F] → Prop :=
+fun F [RCLike F] =>
+  ∀ (d : ℕ),
+    2 ≤ d →
+      ∀ (a b c e : FourCycle.PlaneVec),
+        FourCycle.unitDir a →
+          FourCycle.unitDir b →
+            FourCycle.unitDir c →
+              FourCycle.unitDir e →
+                ∃ C,
+                  0 < C ∧
+                    ∀ (n : ℕ),
+                      1 ≤ n →
+                        ∀ (Z : FourCycle.Copies F d n),
+                          ‖Z - FourCycle.repeated (FourCycle.cycle F d) n‖ ≤
+                              ‖FourCycle.repeated (FourCycle.cycle F d) n‖ / 8 →
+                            ∃ H P,
+                              (∀ [inst_1 : NeZero d], FourCycle.CopyRules (FourCycle.siteList a b c e) H P) ∧ C ≤ P Z
+FourCycle.directional72_iff_core {F : Type} [RCLike F] : FourCycle.Directional72 F ↔ FourCycle.CircleCore F
+FourCycle.directional72_of_fixed {F : Type} [RCLike F] (fixed : FourCycle.FixedAccuracy F) : FourCycle.Directional72 F
+FourCycle.cancellation_from_fixed {F : Type} [RCLike F] (fixed : FourCycle.FixedAccuracy F) {ε : ℝ} (hε : 0 ≤ ε)
+  (hε' : ε < 1) (A B D : (d : ℕ) → FourCycle.Tensor F d)
+  (caps :
+    ∀ (t : ℝ),
+      0 < t →
+        ∀ᶠ (d : ℕ) in Filter.atTop,
+          ↑(FourCycle.flatA (A d)).rank ≤ ↑d ^ (1 + t) ∧
+            ↑(FourCycle.flatB (B d)).rank ≤ ↑d ^ (1 + t) ∧ ↑(FourCycle.flatD (D d)).rank ≤ ↑d ^ (18 / 5 + t))
+  (success : ∀ᶠ (d : ℕ) in Filter.atTop, ‖FourCycle.cycle F d - (A d + B d + D d)‖ ≤ ε * ‖FourCycle.cycle F d‖)
+  (β : ℝ) : β < FourCycle.alpha → ∀ᶠ (d : ℕ) in Filter.atTop, ↑d ^ β < min ‖A d‖ ‖B d‖ / ‖FourCycle.cycle F d‖
+FourCycle.finite_from_fixed {F : Type} [RCLike F] (fixed : FourCycle.FixedAccuracy F) {d : ℕ} (hd : d = 2 ^ 100000)
+  (A B D : FourCycle.Tensor F d) (ha : (FourCycle.flatA A).rank ≤ d) (hb : (FourCycle.flatB B).rank ≤ d)
+  (hc : ↑(FourCycle.flatD D).rank ≤ ↑d ^ (18 / 5))
+  (he : ‖FourCycle.cycle F d - (A + B + D)‖ ≤ 1 / 2 * ‖FourCycle.cycle F d‖) :
+  2 ^ 5300 < min ‖A‖ ‖B‖ / ‖FourCycle.cycle F d‖
+'FourCycle.cancellation_from_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.finite_from_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.compressed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.finite_compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.rank_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.compression_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.rate_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.disk_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.disk_rank_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.improve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.high_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+def FourCycle.Covered : {F : Type} → [inst : RCLike F] → {d : ℕ} → FourCycle.Tensor F d → FourCycle.Tensor F d → Prop :=
+fun {F} [RCLike F] {d} U V =>
+  d ≤ 2 ^ 87 ∨
+    ↑d ≤ (2 * FourCycle.ratioSq (U + V)) ^ 87 ∨
+      3 / 7 ≤ FourCycle.toll (U + V) ∨
+        ↑(FourCycle.flatB U).rank ≤ (2 * FourCycle.ratioSq (U + V)) ^ 70 ∨
+          ↑(FourCycle.flatD V).rank ≤ ↑d ^ 2 * (2 * FourCycle.ratioSq (U + V)) ^ 70 ∨
+            ‖U‖ ^ 2 + ‖V‖ ^ 2 ≤ (2 * FourCycle.ratioSq (U + V)) ^ 36 * ‖U + V‖ ^ 2 ∨
+              -(1 - 1 / 2 ^ 36) * ‖U‖ * ‖V‖ ≤ inner ℝ U V ∨
+                FourCycle.rate d (FourCycle.flatB U).rank + FourCycle.rate d (FourCycle.flatD V).rank +
+                      5 * FourCycle.toll (U + V) ^ 2 / 32 ≤
+                    4 ∨
+                  16 * FourCycle.ratioSq (U + V) ^ 2 * ↑(FourCycle.flatB U).rank * ↑(FourCycle.flatD V).rank <
+                    3 * ↑d ^ 4
+def FourCycle.HighOverlapCore : (F : Type) → [RCLike F] → Prop :=
+fun F [RCLike F] =>
+  ∀ (d : ℕ),
+    2 ^ 87 < d →
+      ∀ (U V : FourCycle.Tensor F d),
+        U ≠ 0 →
+          V ≠ 0 →
+            U + V ≠ 0 →
+              0 < ‖inner F (FourCycle.cycle F d) (U + V)‖ →
+                FourCycle.ratioSq (U + V) < 13 / 12 →
+                  FourCycle.Remainder U V →
+                    (2 * FourCycle.ratioSq (U + V)) ^ 70 < ↑(FourCycle.flatB U).rank →
+                      ↑d ^ 2 * (2 * FourCycle.ratioSq (U + V)) ^ 70 < ↑(FourCycle.flatD V).rank →
+                        4 ≤
+                          FourCycle.disk (FourCycle.rate d (FourCycle.flatB U).rank)
+                            (FourCycle.rate d (FourCycle.flatD V).rank) (FourCycle.toll (U + V))
+FourCycle.directional72_upto_pow87 {F : Type} [RCLike F] {d : ℕ} {a b c e : FourCycle.PlaneVec} {t : ℝ} (hd : 2 ≤ d)
+  (limit : d ≤ 2 ^ 87) (ha : FourCycle.unitDir a) (hb : FourCycle.unitDir b) (hc : FourCycle.unitDir c)
+  (he : FourCycle.unitDir e) (ht : 0 < t) (U V : FourCycle.Tensor F d) (hne : U + V ≠ 0)
+  (hB : FourCycle.hasGap d (FourCycle.flatB U).rank (FourCycle.length2D (b - e)) t)
+  (hD : FourCycle.hasGap d (FourCycle.flatD V).rank (FourCycle.length2D (a + b + c + e)) t) : FourCycle.target72 t U V
+FourCycle.directional72_rank70 {F : Type} [RCLike F] {d : ℕ} {a b c e : FourCycle.PlaneVec} {t : ℝ} (hd : 2 ≤ d)
+  (ha : FourCycle.unitDir a) (hb : FourCycle.unitDir b) (hc : FourCycle.unitDir c) (he : FourCycle.unitDir e)
+  (ht : 0 < t) (U V : FourCycle.Tensor F d) (hne : U + V ≠ 0)
+  (hB : FourCycle.hasGap d (FourCycle.flatB U).rank (FourCycle.length2D (b - e)) t)
+  (hD : FourCycle.hasGap d (FourCycle.flatD V).rank (FourCycle.length2D (a + b + c + e)) t)
+  (cap : (FourCycle.flatB U).rank ≤ 2 ^ 70 ∨ (FourCycle.flatD V).rank ≤ d ^ 2 * 2 ^ 70) : FourCycle.target72 t U V
+FourCycle.circleCore_iff_high {F : Type} [RCLike F] : FourCycle.CircleCore F ↔ FourCycle.HighOverlapCore F
+'FourCycle.covers_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.directional72_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.directional72_upto_pow87' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.directional72_rank70' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.directional72_iff_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.circleCore_iff_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCycle.scalar_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS standalone

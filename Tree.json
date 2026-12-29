@@ -1,0 +1,30 @@
+{
+  "format": "mathforge-path-1",
+  "lesson": {
+    "title": "What changes when a leaf falls?",
+    "question": "A tree is a connected graph with no cycles. How many edges can a tree with $n$ vertices have? Prove your answer for every positive integer $n$.",
+    "level": "start",
+    "kind": "known",
+    "status": "complete",
+    "object": "graph",
+    "needs": "Two vertices are neighbors if an edge joins them. A leaf has just one neighbor.",
+    "move": "Select vertex 3 and attach a leaf. Save a trial. Switch to remove and delete a leaf. Compare with deleting an interior vertex.",
+    "notice": "Record the vertices, edges and components. Which moves keep a tree connected?",
+    "stress": "Add an edge between the ends of the original path. What fails? Can a disconnected graph have the same edge count as a tree?",
+    "bridge": "Can every tree with at least two vertices be reduced to a smaller tree?",
+    "h1": "Look at a longest simple path in a finite tree.",
+    "h2": "If an endpoint had a second neighbor, would it lie on this path or outside it?",
+    "h3": "Delete one leaf. Can a path between two remaining vertices have needed the leaf?",
+    "proof": "A one-vertex tree has no edges. In any larger finite tree choose a longest simple path. An endpoint has no neighbor outside the path, since that would extend it. An additional neighbor on the path would create a cycle. So the endpoint is a leaf. Removing it and its incident edge preserves acyclicity and connectivity, because a leaf cannot be internal to a simple path. By induction the remaining tree has $n-2$ edges. Restoring one gives $n-1$.",
+    "extension": "What happens in a forest of k connected components?",
+    "gap": "",
+    "credit": "",
+    "source": "Classical edge count for finite trees. This activity uses induction by deleting a leaf.",
+    "setup": "5",
+    "builder": "guided",
+    "measures": "",
+    "actions": "",
+    "rule": "",
+    "lean": ""
+  }
+}
