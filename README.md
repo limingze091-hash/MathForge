@@ -20,6 +20,18 @@ I wanted to see how far I could get with open mathematical problems well beyond 
 
 That experience inspired MathForge: a place where learners can experiment, develop conjectures, identify gaps and leave a precise question for someone else. The original research attempts took place outside the platform.
 
+## Development timeline
+
+The dates below distinguish the initial concept, documented research milestones, platform development and public release. The September entry is my retrospective account, not a GitHub commit record.
+
+| Period | Milestone |
+| --- | --- |
+| September 2026 | **Initial concept.** My idea for MathForge began when I encountered OpenAI's collection of more than 700 documents. I started thinking about how AI could help me explore mathematics beyond my current level. |
+| By December 27, 2026 | **Three-Cut research.** I directed an AI-assisted investigation of the equal four-cycle tensor problem, developing partial results in a restricted model while leaving the general conjecture open. |
+| By December 28, 2026 | **CircleCore research.** I pursued a direct approach and directed revisions to the argument. AI developed advanced derivations and Lean formalizations, including a reduction to the unresolved HighOverlapCore case. |
+| By December 28, 2026 | **First platform and successive iterations.** I turned the research experience into an interactive proof lab, directing its evolution from individual experiments to four learning levels, research workspaces, configurable experiments, notebooks, proof trees and contribution workflows. AI designed the interface and implemented the code. The exact date of the first working version is not established here. |
+| December 28, 2026 (Pacific time; December 29 UTC) | **Public GitHub release.** The repository was created and the project documentation and source archive were published. This marks public release on GitHub, not the beginning of the project. |
+
 ## Explore the lab
 
 | Level | Interactive experience |
